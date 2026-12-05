@@ -1,3 +1,6 @@
 {
-  "item.area_miner.area_selector": "Area Selector"
+  "item.area_miner.area_selector": "Area Selector",
+  "key.category.misc": "Miscellaneous",
+  "key.area_miner.adjust_up": "Extend selection up / Move selection up with Ctrl",
+  "key.area_miner.adjust_down": "Extend selection down / Move selection down with Ctrl"
 }
