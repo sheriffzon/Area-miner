@@ -12,8 +12,8 @@ import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.entity.player.Player;
 
 /**
- * Server-authoritative two-click selector. The first click records corner one;
- * the second records corner two. Selection data is session-scoped for now.
+ * Server-authoritative two-click selector. A third click starts a fresh
+ * selection, preventing accidental edits to a completed region.
  */
 public final class AreaSelectorItem extends Item {
     private static final Map<UUID, AreaSelectorState> STATES = new ConcurrentHashMap<>();
@@ -26,26 +26,37 @@ public final class AreaSelectorItem extends Item {
     public InteractionResult useOn(UseOnContext context) {
         Player player = context.getPlayer();
         if (player == null) return InteractionResult.PASS;
-
-        if (context.getLevel().isClientSide()) {
-            return InteractionResult.SUCCESS;
-        }
+        if (context.getLevel().isClientSide()) return InteractionResult.SUCCESS;
 
         BlockPos clicked = context.getClickedPos();
         BlockPosition position = new BlockPosition(clicked.getX(), clicked.getY(), clicked.getZ());
         AreaSelectorState state = STATES.computeIfAbsent(player.getUUID(), ignored -> new AreaSelectorState());
 
+        if (state.selection().isPresent()) {
+            state.setFirst(position);
+            player.displayClientMessage(Component.literal(
+                    "Area Miner: new corner 1 set at " + clicked.toShortString() + "."), true);
+            return InteractionResult.SUCCESS;
+        }
+
         if (state.selection().isEmpty()) {
             state.setFirst(position);
             player.displayClientMessage(Component.literal(
                     "Area Miner: corner 1 set at " + clicked.toShortString() + ". Right-click another block for corner 2."), true);
-        } else {
-            state.setSecond(position);
-            AreaSelection selection = state.selection().orElseThrow();
-            player.displayClientMessage(Component.literal(
-                    "Area Miner: selection set (" + selection.volume() + " blocks)."), true);
+            return InteractionResult.SUCCESS;
         }
 
+        state.setSecond(position);
+        AreaSelection selection = state.selection().orElseThrow();
+        try {
+            AreaMinerConfig.DEFAULT.validate(selection);
+            player.displayClientMessage(Component.literal(
+                    "Area Miner: selection set (" + selection.volume() + " blocks)."), true);
+        } catch (IllegalArgumentException tooLarge) {
+            state.clear();
+            player.displayClientMessage(Component.literal(
+                    "Area Miner: selection is too large. The selection was cleared."), true);
+        }
         return InteractionResult.SUCCESS;
     }
 
