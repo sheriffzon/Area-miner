@@ -19,8 +19,10 @@ public final class AreaSelectorState {
     public boolean setSecond(BlockPosition pos) {
         if (first == null) return false;
         second = pos;
-        minY = Math.min(first.y(), pos.y());
-        maxY = Math.max(first.y(), pos.y());
+        // The two clicks define the horizontal footprint; height starts as one layer.
+        // Vertical bounds are changed only with the selector's arrow controls.
+        minY = first.y();
+        maxY = first.y();
         return true;
     }
 
