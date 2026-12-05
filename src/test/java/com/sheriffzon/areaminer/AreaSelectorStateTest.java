@@ -37,6 +37,18 @@ class AreaSelectorStateTest {
         assertEquals(9, state.selection().orElseThrow().minY());
     }
 
+    @Test void rejectsActionsOutsideWorldBuildHeight() {
+        var state = new AreaSelectorState();
+        state.setFirst(new BlockPosition(0, 319, 0));
+        state.setSecond(new BlockPosition(1, 319, 1));
+        var before = state.selection().orElseThrow();
+        var config = new AreaMinerConfig(100, 16, true);
+        assertFalse(state.applyAction(0, config, -64, 320));
+        assertEquals(before.maxY(), state.selection().orElseThrow().maxY());
+        assertFalse(state.applyAction(2, config, -64, 320));
+        assertEquals(before.minY(), state.selection().orElseThrow().minY());
+    }
+
     @Test void rejectsInvalidOrOversizedActionWithoutChangingSelection() {
         var state = new AreaSelectorState();
         state.setFirst(new BlockPosition(0, 0, 0));
