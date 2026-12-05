@@ -24,6 +24,8 @@ public final class AreaSelectorState {
         return true;
     }
 
+    public boolean hasFirstCorner() { return first != null; }
+
     public Optional<AreaSelection> selection() {
         if (first == null || second == null) return Optional.empty();
         return Optional.of(new AreaSelection(first, second, minY, maxY));
