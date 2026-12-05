@@ -11,13 +11,13 @@ import net.minecraft.core.Registry;
 public final class ModItems {
     public static final Item AREA_SELECTOR = register("area_selector",
             new AreaSelectorItem(new Item.Properties().setId(
-                    ResourceKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(AreaMiner.MOD_ID, "area_selector")))));
+                    ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(AreaMiner.MOD_ID, "area_selector")))));
 
     private ModItems() { }
 
     private static Item register(String path, Item item) {
         ResourceKey<Item> key = ResourceKey.create(
-                Registries.ITEM, ResourceLocation.fromNamespaceAndPath(AreaMiner.MOD_ID, path));
+                Registries.ITEM, Identifier.fromNamespaceAndPath(AreaMiner.MOD_ID, path));
         return Registry.register(BuiltInRegistries.ITEM, key, item);
     }
 
