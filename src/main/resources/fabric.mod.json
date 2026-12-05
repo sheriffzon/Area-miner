@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "area_miner",
+  "version": "${version}",
+  "name": "Area Miner",
+  "description": "Select, configure, and mine large regions with a dedicated area selector.",
+  "authors": ["sheriffzon"],
+  "contact": {
+    "sources": "https://github.com/sheriffzon/Area-miner"
+  },
+  "license": "All-Rights-Reserved",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.sheriffzon.areaminer.AreaMiner"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.2",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
