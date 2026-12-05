@@ -7,14 +7,11 @@ import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.context.UseOnContext;
-import net.minecraft.world.entity.player.Player;
 
-/**
- * Server-authoritative two-click selector. A third click starts a fresh
- * selection, preventing accidental edits to a completed region.
- */
+/** Two-click, server-side region selector. */
 public final class AreaSelectorItem extends Item {
     private static final Map<UUID, AreaSelectorState> STATES = new ConcurrentHashMap<>();
 
@@ -43,11 +40,11 @@ public final class AreaSelectorItem extends Item {
         AreaSelection selection = state.selection().orElseThrow();
         try {
             AreaMinerConfig.DEFAULT.validate(selection);
-            player.displayClientMessage(Component.literal(
+            player.sendSystemMessage(Component.literal(
                     "Area Miner: selection set (" + selection.volume() + " blocks)."));
         } catch (IllegalArgumentException tooLarge) {
             state.clear();
-            player.displayClientMessage(Component.literal(
+            player.sendSystemMessage(Component.literal(
                     "Area Miner: selection is too large. The selection was cleared."));
         }
         return InteractionResult.SUCCESS;
