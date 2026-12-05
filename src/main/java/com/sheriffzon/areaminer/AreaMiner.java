@@ -21,7 +21,8 @@ public final class AreaMiner implements ModInitializer {
             if (!player.getMainHandItem().is(ModItems.AREA_SELECTOR)
                     && !player.getOffhandItem().is(ModItems.AREA_SELECTOR)) return;
             AreaSelectorState state = AreaSelectorItem.stateFor(player.getUUID());
-            boolean changed = state.applyAction(payload.action(), AreaMinerConfig.DEFAULT);
+            boolean changed = state.applyAction(payload.action(), AreaMinerConfig.DEFAULT,
+                    player.level().getMinY(), player.level().getMaxY());
             if (changed) {
                 state.selection().ifPresent(selection -> player.sendSystemMessage(
                         net.minecraft.network.chat.Component.literal(
