@@ -34,7 +34,7 @@ public final class AreaSelectorItem extends Item {
 
         if (!state.hasFirstCorner() || state.selection().isPresent()) {
             state.setFirst(position);
-            player.displayClientMessage(Component.literal(
+            player.sendOverlayMessage(Component.literal(
                     "Area Miner: corner 1 set at " + clicked.toShortString() + ". Right-click another block for corner 2."), true);
             return InteractionResult.SUCCESS;
         }
