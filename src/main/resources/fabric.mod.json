@@ -5,15 +5,12 @@
   "name": "Area Miner",
   "description": "Select, configure, and mine large regions with a dedicated area selector.",
   "authors": ["sheriffzon"],
-  "contact": {
-    "sources": "https://github.com/sheriffzon/Area-miner"
-  },
+  "contact": {"sources": "https://github.com/sheriffzon/Area-miner"},
   "license": "All-Rights-Reserved",
   "environment": "*",
   "entrypoints": {
-    "main": [
-      "com.sheriffzon.areaminer.AreaMiner"
-    ]
+    "main": ["com.sheriffzon.areaminer.AreaMiner"],
+    "client": ["com.sheriffzon.areaminer.AreaMinerClient"]
   },
   "depends": {
     "fabricloader": ">=0.20.1",
