@@ -48,7 +48,7 @@ public final class AreaSelectorItem extends Item {
         } catch (IllegalArgumentException tooLarge) {
             state.clear();
             player.displayClientMessage(Component.literal(
-                    "Area Miner: selection is too large. The selection was cleared."), true);
+                    "Area Miner: selection is too large. The selection was cleared."));
         }
         return InteractionResult.SUCCESS;
     }
