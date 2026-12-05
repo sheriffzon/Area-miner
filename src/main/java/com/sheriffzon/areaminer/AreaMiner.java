@@ -10,6 +10,7 @@ public final class AreaMiner implements ModInitializer {
 
     @Override
     public void onInitialize() {
-        LOGGER.info("Area Miner initialising for Minecraft 26.2.");
+        ModItems.initialize();
+        LOGGER.info("Area Miner initialised for Minecraft 26.2.");
     }
 }
