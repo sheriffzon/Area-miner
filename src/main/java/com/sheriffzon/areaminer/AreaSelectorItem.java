@@ -32,14 +32,7 @@ public final class AreaSelectorItem extends Item {
         BlockPosition position = new BlockPosition(clicked.getX(), clicked.getY(), clicked.getZ());
         AreaSelectorState state = STATES.computeIfAbsent(player.getUUID(), ignored -> new AreaSelectorState());
 
-        if (state.selection().isPresent()) {
-            state.setFirst(position);
-            player.displayClientMessage(Component.literal(
-                    "Area Miner: new corner 1 set at " + clicked.toShortString() + "."), true);
-            return InteractionResult.SUCCESS;
-        }
-
-        if (state.selection().isEmpty()) {
+        if (!state.hasFirstCorner() || state.selection().isPresent()) {
             state.setFirst(position);
             player.displayClientMessage(Component.literal(
                     "Area Miner: corner 1 set at " + clicked.toShortString() + ". Right-click another block for corner 2."), true);
