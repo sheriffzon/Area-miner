@@ -2,7 +2,7 @@ package com.sheriffzon.areaminer;
 
 import java.util.Optional;
 
-/** Per-player selector state. Intended to be owned by the server-side player session. */
+/** Per-player selector state. Owned by the logical server. */
 public final class AreaSelectorState {
     private BlockPosition first;
     private BlockPosition second;
@@ -52,8 +52,35 @@ public final class AreaSelectorState {
         return true;
     }
 
+    /** Apply one of the four selector actions atomically, enforcing the configured volume limit. */
+    public boolean applyAction(int action, AreaMinerConfig config) {
+        Optional<AreaSelection> current = selection();
+        if (current.isEmpty()) return false;
+        AreaSelection old = current.get();
+        AreaSelection next;
+        try {
+            next = switch (action) {
+                case 0 -> old.extendTop(1);
+                case 1 -> old.extendBottom(1);
+                case 2 -> old.moveVertically(1);
+                case 3 -> old.moveVertically(-1);
+                default -> throw new IllegalArgumentException("Unknown selector action");
+            };
+            config.validate(next);
+        } catch (ArithmeticException | IllegalArgumentException invalid) {
+            return false;
+        }
+        first = next.first();
+        second = next.second();
+        minY = next.minY();
+        maxY = next.maxY();
+        return true;
+    }
+
     public void clear() {
         first = null;
         second = null;
+        minY = 0;
+        maxY = 0;
     }
 }
