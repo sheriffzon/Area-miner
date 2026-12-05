@@ -56,6 +56,11 @@ public final class AreaSelectorState {
 
     /** Apply one of the four selector actions atomically, enforcing the configured volume limit. */
     public boolean applyAction(int action, AreaMinerConfig config) {
+        return applyAction(action, config, Integer.MIN_VALUE, Integer.MAX_VALUE);
+    }
+
+    /** Apply an action while enforcing the world's inclusive build-height range. */
+    public boolean applyAction(int action, AreaMinerConfig config, int worldMinY, int worldMaxYExclusive) {
         Optional<AreaSelection> current = selection();
         if (current.isEmpty()) return false;
         AreaSelection old = current.get();
@@ -69,6 +74,9 @@ public final class AreaSelectorState {
                 default -> throw new IllegalArgumentException("Unknown selector action");
             };
             config.validate(next);
+            if (worldMinY >= worldMaxYExclusive
+                    || next.minY() < worldMinY
+                    || next.maxY() >= worldMaxYExclusive) return false;
         } catch (ArithmeticException | IllegalArgumentException invalid) {
             return false;
         }
