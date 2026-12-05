@@ -20,7 +20,7 @@ public final class AreaMinerClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
-            if (client.player == null || client.level == null || client.screen != null) return;
+            if (client.player == null || client.level == null) return;
             if (!client.player.getMainHandItem().is(ModItems.AREA_SELECTOR)
                     && !client.player.getOffhandItem().is(ModItems.AREA_SELECTOR)) return;
 
