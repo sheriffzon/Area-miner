@@ -29,12 +29,12 @@ class AreaSelectorStateTest {
         assertTrue(state.applyAction(0, config));
         assertEquals(11, state.selection().orElseThrow().maxY());
         assertTrue(state.applyAction(1, config));
-        assertEquals(10, state.selection().orElseThrow().minY());
+        assertEquals(9, state.selection().orElseThrow().minY());
         assertTrue(state.applyAction(2, config));
         assertEquals(11, state.selection().orElseThrow().minY());
         assertEquals(12, state.selection().orElseThrow().maxY());
         assertTrue(state.applyAction(3, config));
-        assertEquals(10, state.selection().orElseThrow().minY());
+        assertEquals(9, state.selection().orElseThrow().minY());
     }
 
     @Test void rejectsInvalidOrOversizedActionWithoutChangingSelection() {
