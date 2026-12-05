@@ -34,7 +34,7 @@ public final class AreaSelectorItem extends Item {
 
         if (!state.hasFirstCorner() || state.selection().isPresent()) {
             state.setFirst(position);
-            player.sendOverlayMessage(Component.literal(
+            player.sendSystemMessage(Component.literal(
                     "Area Miner: corner 1 set at " + clicked.toShortString() + ". Right-click another block for corner 2."));
             return InteractionResult.SUCCESS;
         }
@@ -44,7 +44,7 @@ public final class AreaSelectorItem extends Item {
         try {
             AreaMinerConfig.DEFAULT.validate(selection);
             player.displayClientMessage(Component.literal(
-                    "Area Miner: selection set (" + selection.volume() + " blocks)."), true);
+                    "Area Miner: selection set (" + selection.volume() + " blocks)."));
         } catch (IllegalArgumentException tooLarge) {
             state.clear();
             player.displayClientMessage(Component.literal(
