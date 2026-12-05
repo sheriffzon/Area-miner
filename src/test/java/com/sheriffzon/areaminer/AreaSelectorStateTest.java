@@ -8,7 +8,9 @@ class AreaSelectorStateTest {
         var state = new AreaSelectorState();
         state.setFirst(new BlockPosition(1, 4, 2));
         assertFalse(state.selection().isPresent());
-        assertTrue(state.setSecond(new BlockPosition(5, 4, 8)));
+        assertTrue(state.setSecond(new BlockPosition(5, 40, 8)));
+        assertEquals(4, state.selection().orElseThrow().minY());
+        assertEquals(4, state.selection().orElseThrow().maxY());
         assertTrue(state.extendTop(3));
         assertTrue(state.extendBottom(2));
         var selection = state.selection().orElseThrow();
